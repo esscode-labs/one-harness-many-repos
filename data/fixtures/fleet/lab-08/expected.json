@@ -1,0 +1,83 @@
+{
+ "gate_continue": "continue",
+ "gate_halt": "halt",
+ "gate_none": "halt",
+ "gate_zero_tolerance": "halt",
+ "plan_all_frozen": {
+  "skipped": [
+   "a-one"
+  ],
+  "waves": []
+ },
+ "plan_fleet": {
+  "skipped": [
+   "infra-scripts"
+  ],
+  "waves": [
+   [
+    "demo-sandbox",
+    "marketing-site"
+   ],
+   [
+    "ml-notebooks",
+    "admin-console",
+    "data-pipeline",
+    "docs-site"
+   ],
+   [
+    "mobile-app",
+    "storefront-web",
+    "auth-service",
+    "billing-worker",
+    "ledger-api"
+   ]
+  ]
+ },
+ "plan_no_sizes": {
+  "skipped": [],
+  "waves": [
+   [
+    "a-one",
+    "b-two"
+   ]
+  ]
+ },
+ "plan_only_critical": {
+  "skipped": [],
+  "waves": [
+   [
+    "a-one",
+    "b-two"
+   ]
+  ]
+ },
+ "plan_small_first_wave": {
+  "skipped": [],
+  "waves": [
+   [
+    "b-two",
+    "c-three"
+   ],
+   [
+    "a-one"
+   ]
+  ]
+ },
+ "untouched_0": [
+  "a",
+  "b",
+  "c"
+ ],
+ "untouched_1": [
+  "admin-console",
+  "auth-service",
+  "billing-worker",
+  "data-pipeline",
+  "docs-site",
+  "ledger-api",
+  "ml-notebooks",
+  "mobile-app",
+  "storefront-web"
+ ],
+ "untouched_all": []
+}

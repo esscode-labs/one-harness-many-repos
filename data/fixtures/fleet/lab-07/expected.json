@@ -1,0 +1,30 @@
+{
+ "appr_allow_removed": false,
+ "appr_check_removed": true,
+ "appr_deny_removed": true,
+ "appr_hook_removed": true,
+ "appr_hook_weaker": true,
+ "appr_none": false,
+ "diff_adds": [
+  "check:types:added",
+  "deny:read:keys:added",
+  "hook:scan-deps:added:block"
+ ],
+ "diff_mode": [
+  "hook:log-calls:warn->block"
+ ],
+ "diff_removes": [
+  "allow:run:tests:removed",
+  "hook:log-calls:removed",
+  "hook:protect-paths:block->warn",
+  "instructions:Boundaries:removed",
+  "instructions:Gotchas:removed"
+ ],
+ "diff_same": [],
+ "ver_major_added": "3.0",
+ "ver_major_allow_removed": "2.0",
+ "ver_major_tighter": "3.0",
+ "ver_minor": "2.2",
+ "ver_minor_loosen": "2.2",
+ "ver_none": "2.1"
+}

@@ -1,0 +1,73 @@
+{
+ "bot": [
+  "NOT_A_PERSON"
+ ],
+ "ends_today": [],
+ "exactly_90": [],
+ "expired": [
+  "EXPIRED"
+ ],
+ "never_deny": [
+  "NEVER_WAIVABLE"
+ ],
+ "never_secrets_hook": [
+  "NEVER_WAIVABLE"
+ ],
+ "no_approver": [
+  "NO_APPROVER"
+ ],
+ "no_reason_expiry": [
+  "NO_EXPIRY",
+  "NO_REASON"
+ ],
+ "remaining_invalid": {
+  "open": {
+   "docs-site": [
+    "hook:log-calls:WEAKER",
+    "version:STALE"
+   ],
+   "ml-notebooks": [
+    "deny:read:.env:MISSING"
+   ]
+  },
+  "waived": {}
+ },
+ "remaining_none": {
+  "open": {},
+  "waived": {}
+ },
+ "remaining_one": {
+  "open": {
+   "docs-site": [
+    "version:STALE"
+   ],
+   "ml-notebooks": [
+    "deny:read:.env:MISSING"
+   ]
+  },
+  "waived": {
+   "docs-site": [
+    "hook:log-calls:WEAKER"
+   ]
+  }
+ },
+ "remaining_wrong_repo": {
+  "open": {
+   "docs-site": [
+    "hook:log-calls:WEAKER",
+    "version:STALE"
+   ],
+   "ml-notebooks": [
+    "deny:read:.env:MISSING"
+   ]
+  },
+  "waived": {}
+ },
+ "self": [
+  "SELF_APPROVED"
+ ],
+ "too_long": [
+  "TOO_LONG"
+ ],
+ "valid": []
+}

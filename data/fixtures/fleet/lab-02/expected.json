@@ -1,0 +1,19 @@
+{
+ "convenience_all": "baseline",
+ "language": "profile",
+ "one_repo": "repo",
+ "placed_ok": [],
+ "placed_partial": [
+  "paths.generated"
+ ],
+ "placed_wrong": [
+  "checks.lint",
+  "commands.test-node",
+  "hooks.block-secrets",
+  "hooks.strict-paths",
+  "notify.webhook-token"
+ ],
+ "sec_all": "baseline",
+ "secret_wins": "never",
+ "security_one": "baseline"
+}

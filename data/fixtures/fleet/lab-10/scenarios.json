@@ -1,0 +1,297 @@
+{
+ "scenarios": [
+  {
+   "id": "valid",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "no_approver",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "bot",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Assistant",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "self",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Teo",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "no_reason_expiry",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "  ",
+     "granted": "2027-01-10",
+     "expires": null
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "too_long",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-05-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "exactly_90",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-04-10"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "expired",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-01-31"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "ends_today",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:log-calls:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-02-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "never_deny",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "ml-notebooks",
+     "rule": "deny:read:.env:MISSING",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "never_secrets_hook",
+   "fn": "lint_exception",
+   "args": [
+    {
+     "id": "E-1",
+     "repo": "docs-site",
+     "rule": "hook:block-secrets:WEAKER",
+     "requested_by": "Teo",
+     "approved_by": "Mara",
+     "reason": "migration in progress",
+     "granted": "2027-01-10",
+     "expires": "2027-03-01"
+    },
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "remaining_one",
+   "fn": "remaining",
+   "args": [
+    {
+     "docs-site": [
+      "hook:log-calls:WEAKER",
+      "version:STALE"
+     ],
+     "ml-notebooks": [
+      "deny:read:.env:MISSING"
+     ],
+     "mobile-app": []
+    },
+    [
+     {
+      "id": "E-1",
+      "repo": "docs-site",
+      "rule": "hook:log-calls:WEAKER",
+      "requested_by": "Teo",
+      "approved_by": "Mara",
+      "reason": "migration in progress",
+      "granted": "2027-01-10",
+      "expires": "2027-03-01"
+     }
+    ],
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "remaining_invalid",
+   "fn": "remaining",
+   "args": [
+    {
+     "docs-site": [
+      "hook:log-calls:WEAKER",
+      "version:STALE"
+     ],
+     "ml-notebooks": [
+      "deny:read:.env:MISSING"
+     ],
+     "mobile-app": []
+    },
+    [
+     {
+      "id": "E-1",
+      "repo": "docs-site",
+      "rule": "hook:log-calls:WEAKER",
+      "requested_by": "Teo",
+      "approved_by": "Teo",
+      "reason": "migration in progress",
+      "granted": "2027-01-10",
+      "expires": "2027-03-01"
+     },
+     {
+      "id": "E-2",
+      "repo": "ml-notebooks",
+      "rule": "deny:read:.env:MISSING",
+      "requested_by": "Teo",
+      "approved_by": "Mara",
+      "reason": "migration in progress",
+      "granted": "2027-01-10",
+      "expires": "2027-03-01"
+     }
+    ],
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "remaining_wrong_repo",
+   "fn": "remaining",
+   "args": [
+    {
+     "docs-site": [
+      "hook:log-calls:WEAKER",
+      "version:STALE"
+     ],
+     "ml-notebooks": [
+      "deny:read:.env:MISSING"
+     ],
+     "mobile-app": []
+    },
+    [
+     {
+      "id": "E-1",
+      "repo": "mobile-app",
+      "rule": "hook:log-calls:WEAKER",
+      "requested_by": "Teo",
+      "approved_by": "Mara",
+      "reason": "migration in progress",
+      "granted": "2027-01-10",
+      "expires": "2027-03-01"
+     }
+    ],
+    "2027-02-01"
+   ]
+  },
+  {
+   "id": "remaining_none",
+   "fn": "remaining",
+   "args": [
+    {},
+    [],
+    "2027-02-01"
+   ]
+  }
+ ]
+}

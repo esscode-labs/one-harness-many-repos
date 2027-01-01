@@ -1,0 +1,469 @@
+{
+ "scenarios": [
+  {
+   "id": "no_override",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {}
+   ]
+  },
+  {
+   "id": "adds",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "deny_add": [
+      "read:secrets-dir"
+     ],
+     "allow_add": [
+      "run:format"
+     ],
+     "checks_add": [
+      "types"
+     ],
+     "instructions_add": [
+      "Release"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weaken_locked_hook",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "hooks": {
+      "block-secrets": "warn",
+      "log-calls": "off"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove_locked_deny",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "deny_remove": [
+      "read:.env"
+     ],
+     "allow_remove": [
+      "run:lint"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allow_vs_deny",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "allow_add": [
+      "run:rm-rf",
+      "run:build"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profile_then_repo",
+   "fn": "effective",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "checks_add": [
+      "types"
+     ]
+    },
+    {
+     "checks_remove": [
+      "lint",
+      "types"
+     ],
+     "hooks": {
+      "log-calls": "block"
+     }
+    }
+   ]
+  },
+  {
+   "id": "v_none",
+   "fn": "violations",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {}
+   ]
+  },
+  {
+   "id": "v_hook_and_deny",
+   "fn": "violations",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "hooks": {
+      "block-secrets": "off",
+      "protect-paths": "warn"
+     },
+     "deny_remove": [
+      "read:.env",
+      "write:ci-config"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v_check_and_allow",
+   "fn": "violations",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "checks_remove": [
+      "secret-scan",
+      "lint"
+     ],
+     "allow_add": [
+      "run:curl-pipe-sh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v_stronger_is_fine",
+   "fn": "violations",
+   "args": [
+    {
+     "version": "2.1",
+     "instructions": [
+      "Boundaries",
+      "Commands",
+      "Gotchas"
+     ],
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "warn",
+      "protect-paths": "block"
+     },
+     "deny": [
+      "read:.env",
+      "run:curl-pipe-sh",
+      "run:rm-rf",
+      "write:ci-config"
+     ],
+     "allow": [
+      "run:lint",
+      "run:tests"
+     ],
+     "checks": [
+      "lint",
+      "secret-scan"
+     ],
+     "locked": [
+      "hooks.block-secrets",
+      "hooks.protect-paths",
+      "deny",
+      "checks.secret-scan"
+     ]
+    },
+    {
+     "hooks": {
+      "block-secrets": "block",
+      "log-calls": "block"
+     }
+    }
+   ]
+  }
+ ]
+}

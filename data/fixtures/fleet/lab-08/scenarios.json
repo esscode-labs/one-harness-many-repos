@@ -1,0 +1,277 @@
+{
+ "scenarios": [
+  {
+   "id": "plan_fleet",
+   "fn": "plan_waves",
+   "args": [
+    [
+     {
+      "repo": "ledger-api",
+      "tier": "critical"
+     },
+     {
+      "repo": "auth-service",
+      "tier": "critical"
+     },
+     {
+      "repo": "billing-worker",
+      "tier": "critical"
+     },
+     {
+      "repo": "storefront-web",
+      "tier": "standard"
+     },
+     {
+      "repo": "admin-console",
+      "tier": "standard"
+     },
+     {
+      "repo": "docs-site",
+      "tier": "standard"
+     },
+     {
+      "repo": "mobile-app",
+      "tier": "standard"
+     },
+     {
+      "repo": "data-pipeline",
+      "tier": "standard"
+     },
+     {
+      "repo": "infra-scripts",
+      "tier": "standard",
+      "freeze": true
+     },
+     {
+      "repo": "marketing-site",
+      "tier": "sandbox"
+     },
+     {
+      "repo": "ml-notebooks",
+      "tier": "sandbox"
+     },
+     {
+      "repo": "demo-sandbox",
+      "tier": "sandbox"
+     }
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "plan_small_first_wave",
+   "fn": "plan_waves",
+   "args": [
+    [
+     {
+      "repo": "a-one",
+      "tier": "critical"
+     },
+     {
+      "repo": "b-two",
+      "tier": "sandbox"
+     },
+     {
+      "repo": "c-three",
+      "tier": "standard"
+     }
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "plan_only_critical",
+   "fn": "plan_waves",
+   "args": [
+    [
+     {
+      "repo": "a-one",
+      "tier": "critical"
+     },
+     {
+      "repo": "b-two",
+      "tier": "critical"
+     }
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "id": "plan_all_frozen",
+   "fn": "plan_waves",
+   "args": [
+    [
+     {
+      "repo": "a-one",
+      "tier": "standard",
+      "freeze": true
+     }
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  {
+   "id": "plan_no_sizes",
+   "fn": "plan_waves",
+   "args": [
+    [
+     {
+      "repo": "b-two",
+      "tier": "standard"
+     },
+     {
+      "repo": "a-one",
+      "tier": "sandbox"
+     }
+    ],
+    []
+   ]
+  },
+  {
+   "id": "gate_continue",
+   "fn": "gate_wave",
+   "args": [
+    [
+     {
+      "repo": "a",
+      "ok": true
+     },
+     {
+      "repo": "b",
+      "ok": false
+     }
+    ],
+    1
+   ]
+  },
+  {
+   "id": "gate_halt",
+   "fn": "gate_wave",
+   "args": [
+    [
+     {
+      "repo": "a",
+      "ok": false
+     },
+     {
+      "repo": "b",
+      "ok": false
+     }
+    ],
+    1
+   ]
+  },
+  {
+   "id": "gate_none",
+   "fn": "gate_wave",
+   "args": [
+    [],
+    5
+   ]
+  },
+  {
+   "id": "gate_zero_tolerance",
+   "fn": "gate_wave",
+   "args": [
+    [
+     {
+      "repo": "a",
+      "ok": false
+     }
+    ],
+    0
+   ]
+  },
+  {
+   "id": "untouched_1",
+   "fn": "untouched",
+   "args": [
+    {
+     "waves": [
+      [
+       "demo-sandbox",
+       "marketing-site"
+      ],
+      [
+       "ml-notebooks",
+       "admin-console",
+       "data-pipeline",
+       "docs-site"
+      ],
+      [
+       "mobile-app",
+       "storefront-web",
+       "auth-service",
+       "billing-worker",
+       "ledger-api"
+      ]
+     ],
+     "skipped": [
+      "infra-scripts"
+     ]
+    },
+    1
+   ]
+  },
+  {
+   "id": "untouched_all",
+   "fn": "untouched",
+   "args": [
+    {
+     "waves": [
+      [
+       "demo-sandbox",
+       "marketing-site"
+      ],
+      [
+       "ml-notebooks",
+       "admin-console",
+       "data-pipeline",
+       "docs-site"
+      ],
+      [
+       "mobile-app",
+       "storefront-web",
+       "auth-service",
+       "billing-worker",
+       "ledger-api"
+      ]
+     ],
+     "skipped": [
+      "infra-scripts"
+     ]
+    },
+    3
+   ]
+  },
+  {
+   "id": "untouched_0",
+   "fn": "untouched",
+   "args": [
+    {
+     "waves": [
+      [
+       "b",
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ],
+     "skipped": []
+    },
+    0
+   ]
+  }
+ ]
+}

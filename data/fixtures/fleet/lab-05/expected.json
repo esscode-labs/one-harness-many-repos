@@ -1,0 +1,33 @@
+{
+ "actual_only_hook": [],
+ "allow_extra_missing": [
+  "allow:run:shell:EXTRA",
+  "allow:run:tests:MISSING"
+ ],
+ "checks_instr": [
+  "check:secret-scan:MISSING",
+  "instructions:Boundaries:MISSING",
+  "instructions:Gotchas:MISSING"
+ ],
+ "deny_missing": [
+  "deny:run:curl-pipe-sh:MISSING",
+  "deny:write:ci-config:MISSING"
+ ],
+ "equal": [],
+ "hook_missing_weaker": [
+  "hook:block-secrets:WEAKER",
+  "hook:log-calls:MISSING"
+ ],
+ "hook_stronger": [
+  "hook:log-calls:STRONGER"
+ ],
+ "version_ahead": [
+  "version:AHEAD"
+ ],
+ "version_numeric": [
+  "version:STALE"
+ ],
+ "version_stale": [
+  "version:STALE"
+ ]
+}

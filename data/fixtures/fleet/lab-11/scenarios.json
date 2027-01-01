@@ -1,0 +1,296 @@
+{
+ "scenarios": [
+  {
+   "id": "append_first",
+   "fn": "append",
+   "args": [
+    [],
+    {
+     "actor": "Mara",
+     "action": "propose",
+     "repo": "*",
+     "ref": "A-1",
+     "detail": "baseline 3.0"
+    }
+   ]
+  },
+  {
+   "id": "append_second",
+   "fn": "append",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     }
+    ],
+    {
+     "actor": "Teo",
+     "action": "approve",
+     "repo": "*",
+     "ref": "A-1",
+     "detail": "lead"
+    }
+   ]
+  },
+  {
+   "id": "verify_good",
+   "fn": "verify",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     },
+     {
+      "actor": "Teo",
+      "action": "approve",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "lead",
+      "seq": 2,
+      "prev": "0e19ce44ba3419fb",
+      "hash": "da0e6707db6efff7"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "da0e6707db6efff7",
+      "hash": "39cfaff93ca14703"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "verify_tampered",
+   "fn": "verify",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     },
+     {
+      "actor": "Someone",
+      "action": "approve",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "lead",
+      "seq": 2,
+      "prev": "0e19ce44ba3419fb",
+      "hash": "da0e6707db6efff7"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "da0e6707db6efff7",
+      "hash": "39cfaff93ca14703"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "verify_cut",
+   "fn": "verify",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "da0e6707db6efff7",
+      "hash": "39cfaff93ca14703"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "verify_rewritten_entry",
+   "fn": "verify",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     },
+     {
+      "actor": "Teo",
+      "action": "approve",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "x",
+      "seq": 2,
+      "prev": "0e19ce44ba3419fb",
+      "hash": "dcfd01a387ac8fa5"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "da0e6707db6efff7",
+      "hash": "39cfaff93ca14703"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "verify_empty",
+   "fn": "verify",
+   "args": [
+    []
+   ]
+  },
+  {
+   "id": "unapproved_ok",
+   "fn": "unapproved",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "propose",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "baseline 3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "0e19ce44ba3419fb"
+     },
+     {
+      "actor": "Teo",
+      "action": "approve",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "lead",
+      "seq": 2,
+      "prev": "0e19ce44ba3419fb",
+      "hash": "da0e6707db6efff7"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "da0e6707db6efff7",
+      "hash": "39cfaff93ca14703"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "unapproved_none_approved",
+   "fn": "unapproved",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "07c27bc2580f16ad"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "docs-site",
+      "ref": "A-2",
+      "detail": "2.1->3.0",
+      "seq": 2,
+      "prev": "07c27bc2580f16ad",
+      "hash": "c69481617ba68397"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "unapproved_before",
+   "fn": "unapproved",
+   "args": [
+    [
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "demo-sandbox",
+      "ref": "A-1",
+      "detail": "2.1->3.0",
+      "seq": 1,
+      "prev": "0000000000000000",
+      "hash": "07c27bc2580f16ad"
+     },
+     {
+      "actor": "Teo",
+      "action": "approve",
+      "repo": "*",
+      "ref": "A-1",
+      "detail": "lead",
+      "seq": 2,
+      "prev": "07c27bc2580f16ad",
+      "hash": "eea5e128571bffb1"
+     },
+     {
+      "actor": "Mara",
+      "action": "apply",
+      "repo": "docs-site",
+      "ref": "A-2",
+      "detail": "2.1->3.0",
+      "seq": 3,
+      "prev": "eea5e128571bffb1",
+      "hash": "623a5eef31c3c85a"
+     }
+    ]
+   ]
+  }
+ ]
+}

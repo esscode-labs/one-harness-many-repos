@@ -1,0 +1,193 @@
+{
+ "scenarios": [
+  {
+   "id": "all_restore",
+   "fn": "rollback_plan",
+   "args": [
+    [
+     {
+      "seq": 1,
+      "repo": "demo-sandbox",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 2,
+      "repo": "marketing-site",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 3,
+      "repo": "docs-site",
+      "from": "2.0",
+      "to": "3.0"
+     }
+    ],
+    {
+     "demo-sandbox": "3.0",
+     "marketing-site": "3.0",
+     "docs-site": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "conflict",
+   "fn": "rollback_plan",
+   "args": [
+    [
+     {
+      "seq": 1,
+      "repo": "demo-sandbox",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 2,
+      "repo": "marketing-site",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 3,
+      "repo": "docs-site",
+      "from": "2.0",
+      "to": "3.0"
+     }
+    ],
+    {
+     "demo-sandbox": "3.0",
+     "marketing-site": "3.1",
+     "docs-site": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "skip",
+   "fn": "rollback_plan",
+   "args": [
+    [
+     {
+      "seq": 1,
+      "repo": "demo-sandbox",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 2,
+      "repo": "marketing-site",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 3,
+      "repo": "docs-site",
+      "from": "2.0",
+      "to": "3.0"
+     }
+    ],
+    {
+     "demo-sandbox": "2.1",
+     "marketing-site": "3.0",
+     "docs-site": "2.0"
+    }
+   ]
+  },
+  {
+   "id": "unsorted_log",
+   "fn": "rollback_plan",
+   "args": [
+    [
+     {
+      "seq": 2,
+      "repo": "marketing-site",
+      "from": "2.1",
+      "to": "3.0"
+     },
+     {
+      "seq": 3,
+      "repo": "docs-site",
+      "from": "2.0",
+      "to": "3.0"
+     },
+     {
+      "seq": 1,
+      "repo": "demo-sandbox",
+      "from": "2.1",
+      "to": "3.0"
+     }
+    ],
+    {
+     "demo-sandbox": "3.0",
+     "marketing-site": "3.0",
+     "docs-site": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "missing_current",
+   "fn": "rollback_plan",
+   "args": [
+    [
+     {
+      "seq": 1,
+      "repo": "demo-sandbox",
+      "from": "2.1",
+      "to": "3.0"
+     }
+    ],
+    {}
+   ]
+  },
+  {
+   "id": "empty_log",
+   "fn": "rollback_plan",
+   "args": [
+    [],
+    {
+     "a": "1.0"
+    }
+   ]
+  },
+  {
+   "id": "verify_ok",
+   "fn": "verify_rollback",
+   "args": [
+    {
+     "a": "2.1",
+     "b": "2.1"
+    },
+    {
+     "a": "2.1",
+     "b": "2.1",
+     "c": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "verify_bad",
+   "fn": "verify_rollback",
+   "args": [
+    {
+     "b": "2.1",
+     "a": "2.1",
+     "c": "2.0"
+    },
+    {
+     "a": "3.0",
+     "b": "2.1"
+    }
+   ]
+  },
+  {
+   "id": "verify_empty",
+   "fn": "verify_rollback",
+   "args": [
+    {},
+    {
+     "a": "1.0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "scenarios": [
+  {
+   "id": "clean",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "hooks": {
+      "notify": {
+       "token": "env:NOTIFY_TOKEN"
+      }
+     },
+     "checks": [
+      "lint"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "literal_key",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "hooks": {
+      "notify": {
+       "token": "abc"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shape_in_list",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "checks": [
+      "lint",
+      "run tok_example0123456 now"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "db": {
+      "Password": "hunter2",
+      "host": "db.example.test"
+     },
+     "api": {
+      "api_key": "env:API",
+      "note": "tok_abcdef12345"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pem",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "note": "-----BEGIN EXAMPLE BLOCK-----"
+    }
+   ]
+  },
+  {
+   "id": "empty_is_fine",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "hooks": {
+      "x": {
+       "secret": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nested_list",
+   "fn": "find_secrets",
+   "args": [
+    {
+     "steps": [
+      {
+       "name": "a",
+       "apikey": "plain"
+      },
+      {
+       "name": "b",
+       "token": "env:B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redact_simple",
+   "fn": "redact",
+   "args": [
+    {
+     "hooks": {
+      "notify": {
+       "token": "abc"
+      }
+     },
+     "keep": "x"
+    }
+   ]
+  },
+  {
+   "id": "redact_list",
+   "fn": "redact",
+   "args": [
+    {
+     "checks": [
+      "lint",
+      "run tok_example0123456 now"
+     ],
+     "steps": [
+      {
+       "apikey": "plain"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

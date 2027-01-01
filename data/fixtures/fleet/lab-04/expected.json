@@ -1,0 +1,39 @@
+{
+ "clean": [],
+ "empty_is_fine": [],
+ "literal_key": [
+  "hooks.notify.token:LITERAL"
+ ],
+ "mixed": [
+  "api.note:SHAPE",
+  "db.Password:LITERAL"
+ ],
+ "nested_list": [
+  "steps[0].apikey:LITERAL"
+ ],
+ "pem": [
+  "note:SHAPE"
+ ],
+ "redact_list": {
+  "checks": [
+   "lint",
+   "[REDACTED]"
+  ],
+  "steps": [
+   {
+    "apikey": "[REDACTED]"
+   }
+  ]
+ },
+ "redact_simple": {
+  "hooks": {
+   "notify": {
+    "token": "[REDACTED]"
+   }
+  },
+  "keep": "x"
+ },
+ "shape_in_list": [
+  "checks[1]:SHAPE"
+ ]
+}

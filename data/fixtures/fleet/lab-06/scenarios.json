@@ -1,0 +1,210 @@
+{
+ "scenarios": [
+  {
+   "id": "sev_deny",
+   "fn": "severity",
+   "args": [
+    "deny:read:.env:MISSING"
+   ]
+  },
+  {
+   "id": "sev_hook_missing",
+   "fn": "severity",
+   "args": [
+    "hook:block-secrets:MISSING"
+   ]
+  },
+  {
+   "id": "sev_weaker",
+   "fn": "severity",
+   "args": [
+    "hook:log-calls:WEAKER"
+   ]
+  },
+  {
+   "id": "sev_check",
+   "fn": "severity",
+   "args": [
+    "check:lint:MISSING"
+   ]
+  },
+  {
+   "id": "sev_extra",
+   "fn": "severity",
+   "args": [
+    "allow:run:shell:EXTRA"
+   ]
+  },
+  {
+   "id": "sev_low",
+   "fn": "severity",
+   "args": [
+    "instructions:Gotchas:MISSING"
+   ]
+  },
+  {
+   "id": "sev_info",
+   "fn": "severity",
+   "args": [
+    "allow:run:tests:MISSING"
+   ]
+  },
+  {
+   "id": "sev_stronger",
+   "fn": "severity",
+   "args": [
+    "hook:log-calls:STRONGER"
+   ]
+  },
+  {
+   "id": "sev_unknown",
+   "fn": "severity",
+   "args": [
+    "something:odd"
+   ]
+  },
+  {
+   "id": "rank",
+   "fn": "rank_repos",
+   "args": [
+    {
+     "ledger-api": [
+      "deny:read:.env:MISSING",
+      "version:STALE"
+     ],
+     "docs-site": [
+      "instructions:Gotchas:MISSING"
+     ],
+     "demo-sandbox": [
+      "hook:log-calls:MISSING",
+      "check:lint:MISSING"
+     ],
+     "mobile-app": [
+      "hook:log-calls:STRONGER",
+      "version:AHEAD"
+     ],
+     "admin-console": [
+      "hook:protect-paths:WEAKER",
+      "allow:run:shell:EXTRA",
+      "version:STALE"
+     ],
+     "auth-service": []
+    },
+    [
+     {
+      "repo": "ledger-api",
+      "tier": "critical"
+     },
+     {
+      "repo": "docs-site",
+      "tier": "standard"
+     },
+     {
+      "repo": "demo-sandbox",
+      "tier": "sandbox"
+     },
+     {
+      "repo": "mobile-app",
+      "tier": "standard"
+     },
+     {
+      "repo": "admin-console",
+      "tier": "standard"
+     },
+     {
+      "repo": "auth-service",
+      "tier": "critical"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rank_tie_tier",
+   "fn": "rank_repos",
+   "args": [
+    {
+     "a-sand": [
+      "hook:x:MISSING"
+     ],
+     "b-crit": [
+      "hook:x:MISSING"
+     ],
+     "c-std": [
+      "hook:x:MISSING",
+      "check:y:MISSING"
+     ]
+    },
+    [
+     {
+      "repo": "a-sand",
+      "tier": "sandbox"
+     },
+     {
+      "repo": "b-crit",
+      "tier": "critical"
+     },
+     {
+      "repo": "c-std",
+      "tier": "standard"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rank_unknown_repo",
+   "fn": "rank_repos",
+   "args": [
+    {
+     "zz": [
+      "version:STALE"
+     ],
+     "aa": [
+      "version:STALE"
+     ]
+    },
+    [
+     {
+      "repo": "aa",
+      "tier": "sandbox"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "summary",
+   "fn": "fleet_summary",
+   "args": [
+    {
+     "ledger-api": [
+      "deny:read:.env:MISSING",
+      "version:STALE"
+     ],
+     "docs-site": [
+      "instructions:Gotchas:MISSING"
+     ],
+     "demo-sandbox": [
+      "hook:log-calls:MISSING",
+      "check:lint:MISSING"
+     ],
+     "mobile-app": [
+      "hook:log-calls:STRONGER",
+      "version:AHEAD"
+     ],
+     "admin-console": [
+      "hook:protect-paths:WEAKER",
+      "allow:run:shell:EXTRA",
+      "version:STALE"
+     ],
+     "auth-service": []
+    }
+   ]
+  },
+  {
+   "id": "summary_empty",
+   "fn": "fleet_summary",
+   "args": [
+    {}
+   ]
+  }
+ ]
+}

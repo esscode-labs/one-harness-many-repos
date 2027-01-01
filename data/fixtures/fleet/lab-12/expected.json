@@ -1,0 +1,61 @@
+{
+ "new_repo": [
+  "NOT_IN_INVENTORY",
+  "NO_AUDIT_ENTRY",
+  "NO_HARNESS"
+ ],
+ "no_owner": [
+  "NO_OWNER"
+ ],
+ "plan_empty": {
+  "fits": true,
+  "order": [],
+  "total": 0
+ },
+ "plan_fits_exact": {
+  "fits": true,
+  "order": [
+   "SECRETS_FOUND",
+   "NO_HARNESS",
+   "STALE_VERSION",
+   "DRIFT"
+  ],
+  "total": 60
+ },
+ "plan_order": {
+  "fits": true,
+  "order": [
+   "NOT_IN_INVENTORY",
+   "NO_HARNESS",
+   "DRIFT",
+   "NO_AUDIT_ENTRY"
+  ],
+  "total": 40
+ },
+ "plan_too_long": {
+  "fits": false,
+  "order": [
+   "SECRETS_FOUND",
+   "NO_HARNESS",
+   "STALE_VERSION",
+   "DRIFT",
+   "NO_AUDIT_ENTRY"
+  ],
+  "total": 65
+ },
+ "plan_unknown_gap": {
+  "fits": true,
+  "order": [
+   "NO_OWNER"
+  ],
+  "total": 5
+ },
+ "ready": [],
+ "secrets_drift": [
+  "DRIFT",
+  "SECRETS_FOUND"
+ ],
+ "stale_number": [
+  "STALE_VERSION"
+ ]
+}

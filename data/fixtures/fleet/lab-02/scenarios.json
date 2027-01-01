@@ -1,0 +1,287 @@
+{
+ "scenarios": [
+  {
+   "id": "sec_all",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "a",
+     "applies_to": "all",
+     "risk": "security",
+     "holds_secret": false
+    }
+   ]
+  },
+  {
+   "id": "convenience_all",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "b",
+     "applies_to": "all",
+     "risk": "convenience",
+     "holds_secret": false
+    }
+   ]
+  },
+  {
+   "id": "security_one",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "c",
+     "applies_to": "one",
+     "risk": "security",
+     "holds_secret": false
+    }
+   ]
+  },
+  {
+   "id": "language",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "d",
+     "applies_to": "language",
+     "risk": "convenience",
+     "holds_secret": false
+    }
+   ]
+  },
+  {
+   "id": "one_repo",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "e",
+     "applies_to": "one",
+     "risk": "convenience",
+     "holds_secret": false
+    }
+   ]
+  },
+  {
+   "id": "secret_wins",
+   "fn": "classify",
+   "args": [
+    {
+     "key": "f",
+     "applies_to": "all",
+     "risk": "security",
+     "holds_secret": true
+    }
+   ]
+  },
+  {
+   "id": "placed_ok",
+   "fn": "misplaced",
+   "args": [
+    {
+     "hooks.block-secrets": "baseline",
+     "deny.read-env": "baseline",
+     "checks.lint": "baseline",
+     "commands.test-python": "profile",
+     "commands.test-node": "profile",
+     "paths.generated": "repo",
+     "notify.webhook-token": "never",
+     "owner.contact": "repo",
+     "hooks.strict-paths": "baseline"
+    },
+    [
+     {
+      "key": "hooks.block-secrets",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "deny.read-env",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "checks.lint",
+      "applies_to": "all",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-python",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-node",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "paths.generated",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "notify.webhook-token",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": true
+     },
+     {
+      "key": "owner.contact",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "hooks.strict-paths",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": false
+     }
+    ]
+   ]
+  },
+  {
+   "id": "placed_wrong",
+   "fn": "misplaced",
+   "args": [
+    {
+     "hooks.block-secrets": "repo",
+     "deny.read-env": "baseline",
+     "checks.lint": "profile",
+     "commands.test-python": "profile",
+     "commands.test-node": "baseline",
+     "paths.generated": "repo",
+     "notify.webhook-token": "repo",
+     "owner.contact": "repo",
+     "hooks.strict-paths": "repo"
+    },
+    [
+     {
+      "key": "hooks.block-secrets",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "deny.read-env",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "checks.lint",
+      "applies_to": "all",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-python",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-node",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "paths.generated",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "notify.webhook-token",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": true
+     },
+     {
+      "key": "owner.contact",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "hooks.strict-paths",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": false
+     }
+    ]
+   ]
+  },
+  {
+   "id": "placed_partial",
+   "fn": "misplaced",
+   "args": [
+    {
+     "paths.generated": "baseline"
+    },
+    [
+     {
+      "key": "hooks.block-secrets",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "deny.read-env",
+      "applies_to": "all",
+      "risk": "security",
+      "holds_secret": false
+     },
+     {
+      "key": "checks.lint",
+      "applies_to": "all",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-python",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "commands.test-node",
+      "applies_to": "language",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "paths.generated",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "notify.webhook-token",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": true
+     },
+     {
+      "key": "owner.contact",
+      "applies_to": "one",
+      "risk": "convenience",
+      "holds_secret": false
+     },
+     {
+      "key": "hooks.strict-paths",
+      "applies_to": "one",
+      "risk": "security",
+      "holds_secret": false
+     }
+    ]
+   ]
+  }
+ ]
+}

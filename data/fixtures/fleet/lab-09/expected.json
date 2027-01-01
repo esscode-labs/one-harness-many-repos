@@ -1,0 +1,84 @@
+{
+ "all_restore": [
+  {
+   "action": "restore",
+   "repo": "docs-site",
+   "version": "2.0"
+  },
+  {
+   "action": "restore",
+   "repo": "marketing-site",
+   "version": "2.1"
+  },
+  {
+   "action": "restore",
+   "repo": "demo-sandbox",
+   "version": "2.1"
+  }
+ ],
+ "conflict": [
+  {
+   "action": "restore",
+   "repo": "docs-site",
+   "version": "2.0"
+  },
+  {
+   "action": "conflict",
+   "repo": "marketing-site",
+   "version": "3.1"
+  },
+  {
+   "action": "restore",
+   "repo": "demo-sandbox",
+   "version": "2.1"
+  }
+ ],
+ "empty_log": [],
+ "missing_current": [
+  {
+   "action": "conflict",
+   "repo": "demo-sandbox",
+   "version": null
+  }
+ ],
+ "skip": [
+  {
+   "action": "skip",
+   "repo": "docs-site",
+   "version": "2.0"
+  },
+  {
+   "action": "restore",
+   "repo": "marketing-site",
+   "version": "2.1"
+  },
+  {
+   "action": "skip",
+   "repo": "demo-sandbox",
+   "version": "2.1"
+  }
+ ],
+ "unsorted_log": [
+  {
+   "action": "restore",
+   "repo": "docs-site",
+   "version": "2.0"
+  },
+  {
+   "action": "restore",
+   "repo": "marketing-site",
+   "version": "2.1"
+  },
+  {
+   "action": "restore",
+   "repo": "demo-sandbox",
+   "version": "2.1"
+  }
+ ],
+ "verify_bad": [
+  "a",
+  "c"
+ ],
+ "verify_empty": [],
+ "verify_ok": []
+}

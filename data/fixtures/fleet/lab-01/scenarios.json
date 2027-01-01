@@ -1,0 +1,222 @@
+{
+ "scenarios": [
+  {
+   "id": "clean",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "ledger-api",
+      "owner": "Mara",
+      "tier": "critical",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "docs-site",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "no_owner",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "docs-site",
+      "owner": "",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "ml-notebooks",
+      "owner": "TBD",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "mobile-app",
+      "owner": null,
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bad_tier",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "admin-console",
+      "owner": "Mara",
+      "tier": "prod",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "demo-sandbox",
+      "owner": "Mara",
+      "tier": "sandbox",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "no_harness",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "infra-scripts",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": ""
+     },
+     {
+      "repo": "data-pipeline",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "duplicate",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "docs-site",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "docs-site",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "docs-site",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "auth-service",
+      "owner": "Mara",
+      "tier": "critical",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bad_name",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "Store_Front",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "store--front",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "store-front-2",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "several_codes",
+   "fn": "inventory_lint",
+   "args": [
+    [
+     {
+      "repo": "Old_Tool",
+      "owner": "none",
+      "tier": "legacy",
+      "baseline_version": "2.1",
+      "harness": ""
+     }
+    ]
+   ]
+  },
+  {
+   "id": "coverage_mixed",
+   "fn": "coverage",
+   "args": [
+    [
+     {
+      "repo": "a-one",
+      "owner": "Mara",
+      "tier": "critical",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "b-two",
+      "owner": "Mara",
+      "tier": "standard",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     },
+     {
+      "repo": "c-three",
+      "owner": "Mara",
+      "tier": "sandbox",
+      "baseline_version": "2.1",
+      "harness": ""
+     },
+     {
+      "repo": "d-four",
+      "owner": "Mara",
+      "tier": "oops",
+      "baseline_version": "2.1",
+      "harness": "harness.json"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "coverage_empty",
+   "fn": "coverage",
+   "args": [
+    []
+   ]
+  }
+ ]
+}

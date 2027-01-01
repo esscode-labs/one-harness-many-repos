@@ -1,0 +1,84 @@
+{
+ "rank": [
+  {
+   "count": 2,
+   "repo": "ledger-api",
+   "worst": 3
+  },
+  {
+   "count": 2,
+   "repo": "demo-sandbox",
+   "worst": 3
+  },
+  {
+   "count": 3,
+   "repo": "admin-console",
+   "worst": 2
+  },
+  {
+   "count": 1,
+   "repo": "docs-site",
+   "worst": 1
+  }
+ ],
+ "rank_tie_tier": [
+  {
+   "count": 1,
+   "repo": "b-crit",
+   "worst": 3
+  },
+  {
+   "count": 2,
+   "repo": "c-std",
+   "worst": 3
+  },
+  {
+   "count": 1,
+   "repo": "a-sand",
+   "worst": 3
+  }
+ ],
+ "rank_unknown_repo": [
+  {
+   "count": 1,
+   "repo": "aa",
+   "worst": 1
+  },
+  {
+   "count": 1,
+   "repo": "zz",
+   "worst": 1
+  }
+ ],
+ "sev_check": 2,
+ "sev_deny": 3,
+ "sev_extra": 2,
+ "sev_hook_missing": 3,
+ "sev_info": 0,
+ "sev_low": 1,
+ "sev_stronger": 0,
+ "sev_unknown": 1,
+ "sev_weaker": 2,
+ "summary": {
+  "clean": 2,
+  "drifted": 4,
+  "findings": {
+   "critical": 2,
+   "high": 3,
+   "info": 2,
+   "low": 3
+  },
+  "repos": 6
+ },
+ "summary_empty": {
+  "clean": 0,
+  "drifted": 0,
+  "findings": {
+   "critical": 0,
+   "high": 0,
+   "info": 0,
+   "low": 0
+  },
+  "repos": 0
+ }
+}

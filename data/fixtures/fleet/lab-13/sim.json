@@ -1,0 +1,736 @@
+{
+ "checkpoint1": {
+  "today": "2027-02-01",
+  "baseline": {
+   "version": "2.1",
+   "instructions": [
+    "Boundaries",
+    "Commands",
+    "Gotchas"
+   ],
+   "hooks": {
+    "block-secrets": "block",
+    "log-calls": "warn",
+    "protect-paths": "block"
+   },
+   "deny": [
+    "read:.env",
+    "run:curl-pipe-sh",
+    "run:rm-rf",
+    "write:ci-config"
+   ],
+   "allow": [
+    "run:lint",
+    "run:tests"
+   ],
+   "checks": [
+    "lint",
+    "secret-scan"
+   ],
+   "locked": [
+    "hooks.block-secrets",
+    "hooks.protect-paths",
+    "deny",
+    "checks.secret-scan"
+   ]
+  },
+  "inventory": [
+   {
+    "repo": "ledger-api",
+    "owner": "Mara",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "auth-service",
+    "owner": "Teo",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "billing-worker",
+    "owner": "Mara",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "storefront-web",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "admin-console",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "docs-site",
+    "owner": "Teo",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "mobile-app",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "data-pipeline",
+    "owner": "Mara",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "infra-scripts",
+    "owner": "Teo",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json",
+    "freeze": true
+   },
+   {
+    "repo": "marketing-site",
+    "owner": "Ines",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "ml-notebooks",
+    "owner": "Mara",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "demo-sandbox",
+    "owner": "Teo",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   }
+  ],
+  "overrides": {
+   "ledger-api": {},
+   "auth-service": {},
+   "billing-worker": {},
+   "storefront-web": {},
+   "admin-console": {},
+   "docs-site": {
+    "checks_remove": [
+     "lint"
+    ]
+   },
+   "mobile-app": {
+    "checks_add": [
+     "types"
+    ],
+    "allow_add": [
+     "run:build"
+    ]
+   },
+   "data-pipeline": {
+    "deny_add": [
+     "read:customer-dump"
+    ],
+    "hooks": {
+     "log-calls": "block"
+    }
+   },
+   "infra-scripts": {},
+   "marketing-site": {},
+   "ml-notebooks": {},
+   "demo-sandbox": {
+    "hooks": {
+     "log-calls": "off"
+    }
+   }
+  },
+  "actual": {
+   "ledger-api": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "auth-service": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "warn",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "billing-worker": {
+    "version": "2.0",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint"
+    ]
+   },
+   "storefront-web": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "block",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "admin-console": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests",
+     "run:shell"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "docs-site": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "off",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "secret-scan"
+    ]
+   },
+   "mobile-app": {
+    "version": "2.1",
+    "instructions": [
+     "Commands"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:build",
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan",
+     "types"
+    ]
+   },
+   "data-pipeline": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "block",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "read:customer-dump",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ],
+    "notify": {
+     "channel": "builds",
+     "token": "tok_example0123abcd"
+    }
+   },
+   "infra-scripts": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "marketing-site": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "warn",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   },
+   "ml-notebooks": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ],
+    "steps": [
+     {
+      "name": "sync",
+      "api_key": "plain-value"
+     },
+     {
+      "name": "ok",
+      "token": "env:SYNC_TOKEN"
+     }
+    ]
+   },
+   "demo-sandbox": {
+    "version": "2.1",
+    "instructions": [
+     "Boundaries",
+     "Commands",
+     "Gotchas"
+    ],
+    "hooks": {
+     "block-secrets": "block",
+     "log-calls": "off",
+     "protect-paths": "block"
+    },
+    "deny": [
+     "read:.env",
+     "run:curl-pipe-sh",
+     "run:rm-rf",
+     "write:ci-config"
+    ],
+    "allow": [
+     "run:lint",
+     "run:tests"
+    ],
+    "checks": [
+     "lint",
+     "secret-scan"
+    ]
+   }
+  },
+  "exceptions": [
+   {
+    "id": "E-1",
+    "repo": "docs-site",
+    "rule": "hook:log-calls:WEAKER",
+    "requested_by": "Teo",
+    "approved_by": "Mara",
+    "reason": "docs build floods the log during the migration",
+    "granted": "2027-01-05",
+    "expires": "2027-02-20"
+   },
+   {
+    "id": "E-2",
+    "repo": "admin-console",
+    "rule": "allow:run:shell:EXTRA",
+    "requested_by": "Ines",
+    "approved_by": "Ines",
+    "reason": "needed for the release script",
+    "granted": "2027-01-05",
+    "expires": "2027-02-01"
+   },
+   {
+    "id": "E-3",
+    "repo": "ledger-api",
+    "rule": "deny:read:.env:MISSING",
+    "requested_by": "Mara",
+    "approved_by": "Teo",
+    "reason": "debugging a local fixture",
+    "granted": "2027-01-20",
+    "expires": "2027-02-10"
+   },
+   {
+    "id": "E-4",
+    "repo": "ml-notebooks",
+    "rule": "hook:log-calls:MISSING",
+    "requested_by": "Mara",
+    "approved_by": "Teo",
+    "reason": "notebooks do not call tools",
+    "granted": "2026-10-01",
+    "expires": "2027-06-30"
+   }
+  ]
+ },
+ "checkpoint2": {
+  "baseline_old": {
+   "version": "2.1",
+   "instructions": [
+    "Boundaries",
+    "Commands",
+    "Gotchas"
+   ],
+   "hooks": {
+    "block-secrets": "block",
+    "log-calls": "warn",
+    "protect-paths": "block"
+   },
+   "deny": [
+    "read:.env",
+    "run:curl-pipe-sh",
+    "run:rm-rf",
+    "write:ci-config"
+   ],
+   "allow": [
+    "run:lint",
+    "run:tests"
+   ],
+   "checks": [
+    "lint",
+    "secret-scan"
+   ],
+   "locked": [
+    "hooks.block-secrets",
+    "hooks.protect-paths",
+    "deny",
+    "checks.secret-scan"
+   ]
+  },
+  "baseline_new": {
+   "version": "2.1",
+   "instructions": [
+    "Boundaries",
+    "Commands",
+    "Gotchas"
+   ],
+   "hooks": {
+    "block-secrets": "block",
+    "log-calls": "block",
+    "protect-paths": "block",
+    "scan-deps": "block"
+   },
+   "deny": [
+    "read:.env",
+    "run:curl-pipe-sh",
+    "run:rm-rf",
+    "write:ci-config"
+   ],
+   "allow": [
+    "run:lint",
+    "run:tests"
+   ],
+   "checks": [
+    "format-check",
+    "secret-scan"
+   ],
+   "locked": [
+    "hooks.block-secrets",
+    "hooks.protect-paths",
+    "deny",
+    "checks.secret-scan"
+   ]
+  },
+  "inventory": [
+   {
+    "repo": "ledger-api",
+    "owner": "Mara",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "auth-service",
+    "owner": "Teo",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "billing-worker",
+    "owner": "Mara",
+    "tier": "critical",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "storefront-web",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "admin-console",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "docs-site",
+    "owner": "Teo",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "mobile-app",
+    "owner": "Ines",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "data-pipeline",
+    "owner": "Mara",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "infra-scripts",
+    "owner": "Teo",
+    "tier": "standard",
+    "baseline_version": "2.1",
+    "harness": "harness.json",
+    "freeze": true
+   },
+   {
+    "repo": "marketing-site",
+    "owner": "Ines",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "ml-notebooks",
+    "owner": "Mara",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   },
+   {
+    "repo": "demo-sandbox",
+    "owner": "Teo",
+    "tier": "sandbox",
+    "baseline_version": "2.1",
+    "harness": "harness.json"
+   }
+  ],
+  "sizes": [
+   2,
+   4
+  ],
+  "max_failures": 0,
+  "approver": {
+   "name": "Teo",
+   "role": "lead"
+  },
+  "requester": "Mara",
+  "ref": "A-1",
+  "wave1_results": [
+   {
+    "repo": "demo-sandbox",
+    "ok": true
+   },
+   {
+    "repo": "marketing-site",
+    "ok": false
+   }
+  ],
+  "apply_log": [
+   {
+    "seq": 1,
+    "repo": "demo-sandbox",
+    "from": "2.1",
+    "to": "3.0"
+   },
+   {
+    "seq": 2,
+    "repo": "marketing-site",
+    "from": "2.1",
+    "to": "3.0"
+   }
+  ],
+  "current": {
+   "demo-sandbox": "3.0",
+   "marketing-site": "2.2"
+  }
+ }
+}

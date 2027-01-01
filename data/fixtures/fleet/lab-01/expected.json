@@ -1,0 +1,46 @@
+{
+ "bad_name": [
+  "Store_Front:BAD_NAME",
+  "store--front:BAD_NAME"
+ ],
+ "bad_tier": [
+  "admin-console:BAD_TIER"
+ ],
+ "clean": [],
+ "coverage_empty": {
+  "by_tier": {
+   "critical": 0,
+   "sandbox": 0,
+   "standard": 0
+  },
+  "total": 0,
+  "with_harness": 0
+ },
+ "coverage_mixed": {
+  "by_tier": {
+   "critical": 1,
+   "sandbox": 1,
+   "standard": 1
+  },
+  "total": 4,
+  "with_harness": 3
+ },
+ "duplicate": [
+  "docs-site:DUPLICATE"
+ ],
+ "no_harness": [
+  "data-pipeline:NO_HARNESS",
+  "infra-scripts:NO_HARNESS"
+ ],
+ "no_owner": [
+  "docs-site:NO_OWNER",
+  "ml-notebooks:NO_OWNER",
+  "mobile-app:NO_OWNER"
+ ],
+ "several_codes": [
+  "Old_Tool:BAD_NAME",
+  "Old_Tool:BAD_TIER",
+  "Old_Tool:NO_HARNESS",
+  "Old_Tool:NO_OWNER"
+ ]
+}

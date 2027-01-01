@@ -1,0 +1,57 @@
+{
+ "append_first": [
+  {
+   "action": "propose",
+   "actor": "Mara",
+   "detail": "baseline 3.0",
+   "hash": "0e19ce44ba3419fb",
+   "prev": "0000000000000000",
+   "ref": "A-1",
+   "repo": "*",
+   "seq": 1
+  }
+ ],
+ "append_second": [
+  {
+   "action": "propose",
+   "actor": "Mara",
+   "detail": "baseline 3.0",
+   "hash": "0e19ce44ba3419fb",
+   "prev": "0000000000000000",
+   "ref": "A-1",
+   "repo": "*",
+   "seq": 1
+  },
+  {
+   "action": "approve",
+   "actor": "Teo",
+   "detail": "lead",
+   "hash": "da0e6707db6efff7",
+   "prev": "0e19ce44ba3419fb",
+   "ref": "A-1",
+   "repo": "*",
+   "seq": 2
+  }
+ ],
+ "unapproved_before": [
+  "1:demo-sandbox",
+  "3:docs-site"
+ ],
+ "unapproved_none_approved": [
+  "1:demo-sandbox",
+  "2:docs-site"
+ ],
+ "unapproved_ok": [],
+ "verify_cut": [
+  "3:BAD_PREV",
+  "3:GAP"
+ ],
+ "verify_empty": [],
+ "verify_good": [],
+ "verify_rewritten_entry": [
+  "3:BAD_PREV"
+ ],
+ "verify_tampered": [
+  "2:BAD_HASH"
+ ]
+}

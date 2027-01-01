@@ -1,0 +1,200 @@
+{
+ "scenarios": [
+  {
+   "id": "ready",
+   "fn": "onboard_gaps",
+   "args": [
+    {
+     "inventory": {
+      "repo": "new-tool",
+      "owner": "Mara",
+      "tier": "sandbox"
+     },
+     "harness": {
+      "version": "3.1"
+     },
+     "baseline_version": "3.1",
+     "secrets_found": [],
+     "drift": [],
+     "audit_entries": 2
+    }
+   ]
+  },
+  {
+   "id": "new_repo",
+   "fn": "onboard_gaps",
+   "args": [
+    {
+     "inventory": null,
+     "harness": null,
+     "baseline_version": "3.1",
+     "secrets_found": [],
+     "drift": [],
+     "audit_entries": 0
+    }
+   ]
+  },
+  {
+   "id": "no_owner",
+   "fn": "onboard_gaps",
+   "args": [
+    {
+     "inventory": {
+      "repo": "x",
+      "owner": ""
+     },
+     "harness": {
+      "version": "3.1"
+     },
+     "baseline_version": "3.1",
+     "secrets_found": [],
+     "drift": [],
+     "audit_entries": 2
+    }
+   ]
+  },
+  {
+   "id": "stale_number",
+   "fn": "onboard_gaps",
+   "args": [
+    {
+     "inventory": {
+      "repo": "new-tool",
+      "owner": "Mara",
+      "tier": "sandbox"
+     },
+     "harness": {
+      "version": "3.9"
+     },
+     "baseline_version": "3.10",
+     "secrets_found": [],
+     "drift": [],
+     "audit_entries": 2
+    }
+   ]
+  },
+  {
+   "id": "secrets_drift",
+   "fn": "onboard_gaps",
+   "args": [
+    {
+     "inventory": {
+      "repo": "new-tool",
+      "owner": "Mara",
+      "tier": "sandbox"
+     },
+     "harness": {
+      "version": "3.1"
+     },
+     "baseline_version": "3.1",
+     "secrets_found": [
+      "a.token:LITERAL"
+     ],
+     "drift": [
+      "hook:x:MISSING"
+     ],
+     "audit_entries": 2
+    }
+   ]
+  },
+  {
+   "id": "plan_order",
+   "fn": "onboard_plan",
+   "args": [
+    [
+     "DRIFT",
+     "NOT_IN_INVENTORY",
+     "NO_AUDIT_ENTRY",
+     "NO_HARNESS"
+    ],
+    {
+     "NOT_IN_INVENTORY": 5,
+     "NO_OWNER": 5,
+     "SECRETS_FOUND": 20,
+     "NO_HARNESS": 15,
+     "STALE_VERSION": 10,
+     "DRIFT": 15,
+     "NO_AUDIT_ENTRY": 5
+    }
+   ]
+  },
+  {
+   "id": "plan_fits_exact",
+   "fn": "onboard_plan",
+   "args": [
+    [
+     "SECRETS_FOUND",
+     "NO_HARNESS",
+     "DRIFT",
+     "STALE_VERSION"
+    ],
+    {
+     "NOT_IN_INVENTORY": 5,
+     "NO_OWNER": 5,
+     "SECRETS_FOUND": 20,
+     "NO_HARNESS": 15,
+     "STALE_VERSION": 10,
+     "DRIFT": 15,
+     "NO_AUDIT_ENTRY": 5
+    }
+   ]
+  },
+  {
+   "id": "plan_too_long",
+   "fn": "onboard_plan",
+   "args": [
+    [
+     "SECRETS_FOUND",
+     "NO_HARNESS",
+     "DRIFT",
+     "STALE_VERSION",
+     "NO_AUDIT_ENTRY"
+    ],
+    {
+     "NOT_IN_INVENTORY": 5,
+     "NO_OWNER": 5,
+     "SECRETS_FOUND": 20,
+     "NO_HARNESS": 15,
+     "STALE_VERSION": 10,
+     "DRIFT": 15,
+     "NO_AUDIT_ENTRY": 5
+    }
+   ]
+  },
+  {
+   "id": "plan_unknown_gap",
+   "fn": "onboard_plan",
+   "args": [
+    [
+     "MYSTERY",
+     "NO_OWNER"
+    ],
+    {
+     "NOT_IN_INVENTORY": 5,
+     "NO_OWNER": 5,
+     "SECRETS_FOUND": 20,
+     "NO_HARNESS": 15,
+     "STALE_VERSION": 10,
+     "DRIFT": 15,
+     "NO_AUDIT_ENTRY": 5
+    }
+   ]
+  },
+  {
+   "id": "plan_empty",
+   "fn": "onboard_plan",
+   "args": [
+    [],
+    {
+     "NOT_IN_INVENTORY": 5,
+     "NO_OWNER": 5,
+     "SECRETS_FOUND": 20,
+     "NO_HARNESS": 15,
+     "STALE_VERSION": 10,
+     "DRIFT": 15,
+     "NO_AUDIT_ENTRY": 5
+    }
+   ]
+  }
+ ]
+}
